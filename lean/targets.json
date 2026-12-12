@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-030848-E3C9-SunDistinctPrimeFactorSumReciprocalSquareRootBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For real $x\\ge 2$, define\n$$\nV_1(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{\\omega(n)}}{n}.\n$$\n\nDoes $V_1(x)=O(1/\\sqrt{x})$ as $x\\to+\\infty$? Equivalently, do there exist real constants $C>0$ and $X\\ge 2$ such that for every real $x\\ge X$,\n$$\n\\lvert V_1(x)\\rvert\\le\\frac{C}{\\sqrt{x}}?\n$$",
+          "title": "Sun’s reciprocal square-root bound for the signed distinct-prime-factor sum",
+          "value": "The question asks whether the signed sum weighted by reciprocal integers decays at the reciprocal square-root rate, with a single constant for all sufficiently large real arguments."
+        },
+        "zh": {
+          "statement": "对实数 $x\\ge 2$，定义\n$$\nV_1(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{\\omega(n)}}{n}.\n$$\n\n当 $x\\to+\\infty$ 时，是否有 $V_1(x)=O(1/\\sqrt{x})$？等价地，是否存在实常数 $C>0$ 和 $X\\ge 2$，使每个实数 $x\\ge X$ 都满足\n$$\n\\lvert V_1(x)\\rvert\\le\\frac{C}{\\sqrt{x}}?\n$$",
+          "title": "孙智伟关于不同素因子个数的带符号和的平方根倒数界",
+          "value": "本题问按整数倒数加权的带符号和能否以平方根倒数的速率衰减，即同一常数是否能控制所有充分大的实参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page six, Remark One dot Four, the reciprocal square-root estimate in the first sentence.",
+        "path": "README.md",
+        "prior_credit": "Sun proposed this estimate tentatively. Van de Lune and Dressler established that the weighted series sums to zero. Sun proved a logarithmic decay bound in the same preprint.",
+        "revision": "85aff4ab03c81483ee29ad7de512b0be7b100e78",
+        "sha256": "8394a6658cfc00e1f1f14472915df7a6ddaf15264f31c55fb071158e92805784"
+      },
+      "state": "preparing",
+      "target_digest": "30804aa62c4ba3d76af4531f4169c927f515aa6f8a13072acef05e3540b22179"
+    }
+  }
 }
