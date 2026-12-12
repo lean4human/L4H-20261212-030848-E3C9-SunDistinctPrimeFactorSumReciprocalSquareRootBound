@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $\\omega(n)$ be the number of distinct prime divisors of $n$, with $\\omega(1)=0$.",
+      "id": "distinct-prime-divisors",
+      "lean_fragment": "(fun n => (-1 : ℝ) ^ (Nat.primeFactors n).card / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $x\\ge 2$, define\n$$\nV_1(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{\\omega(n)}}{n}.\n$$",
+      "id": "reciprocal-sum",
+      "lean_fragment": "let v1 (x : ℝ) : ℝ :=\n    (Finset.Icc 1 (Nat.floor x)).sum\n      (fun n => (-1 : ℝ) ^ (Nat.primeFactors n).card / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $V_1(x)=O(1/\\sqrt{x})$ as $x\\to+\\infty$? Equivalently, do there exist real constants $C>0$ and $X\\ge 2$ such that for every real $x\\ge X$,\n$$\n\\lvert V_1(x)\\rvert\\le\\frac{C}{\\sqrt{x}}?\n$$",
+      "id": "eventual-square-root-bound",
+      "lean_fragment": "∃ C X : ℝ, 0 < C ∧ 2 ≤ X ∧\n    ∀ x : ℝ, X ≤ x → |v1 x| ≤ C / Real.sqrt x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-85aff4ab03c81483ee29ad7de512b0be7b100e78",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a positive constant and a real threshold at least two, with the same bound on the absolute sum at every real argument from that threshold onward.",
+      "credit": "Zhi-Wei Sun proposed this estimate in the thirteenth preprint version of On a pair of zeta functions. Van de Lune and Dressler established that the infinite series sums to zero. Sun established decay bounded by the reciprocal of the square of the logarithm, up to a constant.",
+      "motivation": "Sun asks whether cancellation in the reciprocal sum signed by the parity of the number of distinct prime divisors yields decay at the reciprocal square-root rate.",
+      "statement": "For real $x\\ge 2$, define\n$$\nV_1(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{\\omega(n)}}{n}.\n$$\n\nDoes $V_1(x)=O(1/\\sqrt{x})$ as $x\\to+\\infty$? Equivalently, do there exist real constants $C>0$ and $X\\ge 2$ such that for every real $x\\ge X$,\n$$\n\\lvert V_1(x)\\rvert\\le\\frac{C}{\\sqrt{x}}?\n$$",
+      "title": "Sun’s reciprocal square-root bound for the signed distinct-prime-factor sum"
+    },
+    "zh": {
+      "contribution": "形式化命题要求给出一个正实常数和一个至少为二的实数阈值，并用这个常数控制从该阈值起每个实数截点处的部分和绝对值。",
+      "credit": "孙智伟在《一对泽塔函数》预印本第十三版提出这项估计。范德卢恩与德雷斯勒证明相应无穷级数的和为零。孙智伟证明衰减速率至多为对数平方的倒数乘以一个常数。",
+      "motivation": "孙智伟问，按不同素因子个数的奇偶性赋予符号后，正整数倒数的部分和能否因抵消而达到平方根倒数的衰减速率。",
+      "statement": "对实数 $x\\ge 2$，定义\n$$\nV_1(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{\\omega(n)}}{n}.\n$$\n\n当 $x\\to+\\infty$ 时，是否有 $V_1(x)=O(1/\\sqrt{x})$？等价地，是否存在实常数 $C>0$ 和 $X\\ge 2$，使每个实数 $x\\ge X$ 都满足\n$$\n\\lvert V_1(x)\\rvert\\le\\frac{C}{\\sqrt{x}}?\n$$",
+      "title": "孙智伟关于不同素因子个数的带符号和的平方根倒数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030848-E3C9-SunDistinctPrimeFactorSumReciprocalSquareRootBound",
+  "review_scope": {
+    "boundary_cases": "The contribution at one is one. The natural floor includes an integral cutoff and keeps exactly the eligible indices at a nonintegral cutoff. The bound includes the real threshold itself.",
+    "correspondence": {
+      "conclusion": "The absolute value of the sum is at most a common positive real constant divided by the square root of the real argument.",
+      "correspondence": "Taking the natural floor gives exactly the positive integers up to the real cutoff. The existential constant and threshold followed by a universal real quantifier express the positive-infinity order estimate.",
+      "definitions": "Definition One dot One and Theorem One dot Four give the unstarred sum. At index one, each positive integer contributes its reciprocal with the sign determined by the parity of its number of distinct prime divisors.",
+      "hypotheses": "The original definition starts at real arguments at least two. The asymptotic question permits a real threshold at least two and binds every real argument at or above it.",
+      "reviewer": "site-review-p1cE9qZ1qDjbWPcb8aa5SJMYxLraXdNbLwLoOfyTFhc",
+      "scope": "The target formalizes the second estimate proposed by Sun in Remark One dot Four. The first estimate in that remark and the statements of Conjecture One dot One have their own explicit bounds.",
+      "source_statement": "On page six of the thirteenth preprint version, the words or even in the first sentence of Remark One dot Four introduce the reciprocal square-root estimate for Sun’s unstarred sum."
+    },
+    "dependencies": "The target imports Mathlib for finite natural intervals, natural floor, distinct prime factor sets, and real arithmetic. The series identity and the logarithmic bound supply historical context.",
+    "domains": "The summation index is a positive natural number. The summands, finite sum, cutoff, threshold, bound constant, and square root have real values where applicable.",
+    "nonvacuity": "Every eligible threshold starts a nonempty, unbounded tail of the reals. The positive constant must control that entire tail, and all denominators in the inequality and the sum are positive there.",
+    "preparer": "site-publication-85aff4ab03c81483ee29ad7de512b0be7b100e78",
+    "reviewer": "site-review-p1cE9qZ1qDjbWPcb8aa5SJMYxLraXdNbLwLoOfyTFhc",
+    "source_sha256": "8394a6658cfc00e1f1f14472915df7a6ddaf15264f31c55fb071158e92805784",
+    "target_digest": "30804aa62c4ba3d76af4531f4169c927f515aa6f8a13072acef05e3540b22179"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page six, Remark One dot Four, the reciprocal square-root estimate in the first sentence.",
+    "path": "README.md",
+    "prior_credit": "Sun proposed this estimate tentatively. Van de Lune and Dressler established that the weighted series sums to zero. Sun proved a logarithmic decay bound in the same preprint.",
+    "revision": "85aff4ab03c81483ee29ad7de512b0be7b100e78",
+    "sha256": "8394a6658cfc00e1f1f14472915df7a6ddaf15264f31c55fb071158e92805784"
+  },
+  "source_digest": "8394a6658cfc00e1f1f14472915df7a6ddaf15264f31c55fb071158e92805784",
+  "sources": {
+    "README.md": {
+      "sha256": "8394a6658cfc00e1f1f14472915df7a6ddaf15264f31c55fb071158e92805784"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let v1 (x : ℝ) : ℝ :=\n    (Finset.Icc 1 (Nat.floor x)).sum\n      (fun n => (-1 : ℝ) ^ (Nat.primeFactors n).card / (n : ℝ))\n  ∃ C X : ℝ, 0 < C ∧ 2 ≤ X ∧\n    ∀ x : ℝ, X ≤ x → |v1 x| ≤ C / Real.sqrt x\n",
+    "state": "preparing",
+    "target_digest": "30804aa62c4ba3d76af4531f4169c927f515aa6f8a13072acef05e3540b22179"
+  },
+  "target_id": "proposition"
+}

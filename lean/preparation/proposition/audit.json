@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The prime factor set at one is empty, so its cardinality is zero and the reciprocal term at one equals one.",
+      "clause": "distinct-prime-divisors",
+      "conclusion": "The real power of negative one gives the required sign, with positive sign for even counts and negative sign for odd counts.",
+      "definitions": "The cardinality of the finite set of prime factors counts different primes. Powers of a prime contribute a single prime to this count.",
+      "dependencies": "The sign uses Mathlib’s finite set of natural prime factors, its cardinality, and real powers with natural exponent.",
+      "hypotheses": "The interval starts at one, which makes the natural index positive and its real cast suitable as a nonzero denominator.",
+      "nonvacuity": "For every eligible cutoff the interval includes one and two. Their counts are respectively zero and one, so both signs occur.",
+      "quantifiers": "The summand uses the same sign rule for each positive integer in the finite interval.",
+      "scope_and_credit": "The lowercase omega convention is the one Sun defines in the abstract and Definition One dot One for the unstarred family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integral cutoff the last integer is included. Between consecutive integers the same index set persists, and the first index is always one on the relevant domain.",
+      "clause": "reciprocal-sum",
+      "conclusion": "The finite sum adds each parity sign divided by the real cast of its positive index, giving the specialization at index one.",
+      "definitions": "The closed natural interval from one to the natural floor contains exactly the positive integers at most the real cutoff when the cutoff is at least two.",
+      "dependencies": "The local function uses Mathlib’s natural floor, closed finite intervals, finite summation, and coercion of naturals into the reals.",
+      "hypotheses": "The source defines the sum from real arguments at least two. The bound imposes this domain through the lower bound on its threshold.",
+      "nonvacuity": "At cutoff two the interval already includes two positive integers, and the upper endpoint increases without bound on the eventual tail.",
+      "quantifiers": "The local function can be evaluated at any real argument and is used by the target at every argument on the eventual real tail.",
+      "scope_and_credit": "This is Sun’s unstarred sum in Theorem One dot Four, which Conjecture One dot One also writes out explicitly at index one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal implication includes the threshold itself. At every eligible cutoff the square root is positive, so the reciprocal has its usual meaning.",
+      "clause": "eventual-square-root-bound",
+      "conclusion": "At every eligible cutoff the magnitude of the sum is bounded above by the positive constant divided by the square root of that cutoff.",
+      "definitions": "The magnitude in the order estimate is the real absolute value of the unstarred sum, and the comparison function is the reciprocal of the real square root.",
+      "dependencies": "The inequality uses Mathlib’s order, absolute value, and real square root. The target itself assumes only its explicit threshold and positivity conditions.",
+      "hypotheses": "The threshold is at least two and each cutoff is at least that threshold. Any sufficient asymptotic threshold can be raised to at least two.",
+      "nonvacuity": "For any real threshold there are arbitrarily large eligible real cutoffs, and a common finite positive constant controls them all.",
+      "quantifiers": "A positive real constant and a real threshold are chosen once, before universally quantifying over the real cutoff.",
+      "scope_and_credit": "The proposed positive inequality is Sun’s second estimate in Remark One dot Four on page six of the thirteenth preprint version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2eee3b40ea1f6ca5e180ffa1e450143dd4f3e7d30b8954f3c96cd3494b8355c3",
+  "repository": "lean4human/L4H-20261212-030848-E3C9-SunDistinctPrimeFactorSumReciprocalSquareRootBound",
+  "reviewer_operation": "site-review-p1cE9qZ1qDjbWPcb8aa5SJMYxLraXdNbLwLoOfyTFhc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first sentence of Remark One dot Four on page six expressly proposes the reciprocal square-root estimate for the unstarred sum. Theorem One dot Four fixes its summation domain and Definition One dot One fixes its weights. The three frozen clauses cover the sign, positive-index sum at real cutoffs, and positive-infinity bound with a single real constant. The nearby estimate involving a logarithm is the first alternative in the same original sentence.",
+  "source_digest": "8394a6658cfc00e1f1f14472915df7a6ddaf15264f31c55fb071158e92805784",
+  "target_id": "proposition"
+}
