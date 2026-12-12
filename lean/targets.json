@@ -24,6 +24,30 @@
           "value": "本题问按整数倒数加权的带符号和能否以平方根倒数的速率衰减，即同一常数是否能控制所有充分大的实参数。"
         }
       },
+      "review": {
+        "boundary_cases": "The contribution at one is one. The natural floor includes an integral cutoff and keeps exactly the eligible indices at a nonintegral cutoff. The bound includes the real threshold itself.",
+        "correspondence": {
+          "conclusion": "The absolute value of the sum is at most a common positive real constant divided by the square root of the real argument.",
+          "correspondence": "Taking the natural floor gives exactly the positive integers up to the real cutoff. The existential constant and threshold followed by a universal real quantifier express the positive-infinity order estimate.",
+          "definitions": "Definition One dot One and Theorem One dot Four give the unstarred sum. At index one, each positive integer contributes its reciprocal with the sign determined by the parity of its number of distinct prime divisors.",
+          "hypotheses": "The original definition starts at real arguments at least two. The asymptotic question permits a real threshold at least two and binds every real argument at or above it.",
+          "reviewer": "site-review-p1cE9qZ1qDjbWPcb8aa5SJMYxLraXdNbLwLoOfyTFhc",
+          "scope": "The target formalizes the second estimate proposed by Sun in Remark One dot Four. The first estimate in that remark and the statements of Conjecture One dot One have their own explicit bounds.",
+          "source_statement": "On page six of the thirteenth preprint version, the words or even in the first sentence of Remark One dot Four introduce the reciprocal square-root estimate for Sun’s unstarred sum."
+        },
+        "dependencies": "The target imports Mathlib for finite natural intervals, natural floor, distinct prime factor sets, and real arithmetic. The series identity and the logarithmic bound supply historical context.",
+        "domains": "The summation index is a positive natural number. The summands, finite sum, cutoff, threshold, bound constant, and square root have real values where applicable.",
+        "evidence": {
+          "audit_sha256": "0054c804f84c4692c787e902435dca283027b62c21b87eb4ad20d0bcdb91f4c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2eee3b40ea1f6ca5e180ffa1e450143dd4f3e7d30b8954f3c96cd3494b8355c3"
+        },
+        "nonvacuity": "Every eligible threshold starts a nonempty, unbounded tail of the reals. The positive constant must control that entire tail, and all denominators in the inequality and the sum are positive there.",
+        "preparer": "site-publication-85aff4ab03c81483ee29ad7de512b0be7b100e78",
+        "reviewer": "site-review-p1cE9qZ1qDjbWPcb8aa5SJMYxLraXdNbLwLoOfyTFhc",
+        "source_sha256": "8394a6658cfc00e1f1f14472915df7a6ddaf15264f31c55fb071158e92805784",
+        "target_digest": "30804aa62c4ba3d76af4531f4169c927f515aa6f8a13072acef05e3540b22179"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "85aff4ab03c81483ee29ad7de512b0be7b100e78",
         "sha256": "8394a6658cfc00e1f1f14472915df7a6ddaf15264f31c55fb071158e92805784"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "30804aa62c4ba3d76af4531f4169c927f515aa6f8a13072acef05e3540b22179"
     }
   }
